@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  .todo-input {
+    @apply w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 text-slate-700 shadow-sm transition-all duration-200 placeholder:text-slate-400 focus:border-primary-400 focus:outline-none focus:ring-4 focus:ring-primary-100;
+  }
+
+  .btn-primary {
+    @apply rounded-xl bg-primary-500 px-6 py-3 font-medium text-white shadow-md shadow-primary-200 transition-all duration-200 hover:bg-primary-600 hover:shadow-lg hover:shadow-primary-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply rounded-lg p-2 text-slate-400 transition-all duration-200 hover:bg-red-50 hover:text-red-500 active:scale-95;
+  }
+
+  .todo-item {
+    @apply flex items-center gap-3 rounded-xl bg-white px-4 py-3 shadow-sm transition-all duration-300;
+  }
+
+  .checkbox-custom {
+    @apply flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border-2 border-slate-300 transition-all duration-200 hover:border-primary-400;
+  }
+
+  .checkbox-checked {
+    @apply border-primary-500 bg-primary-500;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.25s ease-out;
+}
